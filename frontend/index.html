@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube AI Study Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation (optional but good for modern feel) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-brands fa-youtube"></i>
+                <h2>AI Study Assistant</h2>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active"><i class="fa-solid fa-graduation-cap"></i><span>Study Room</span></a>
+                <!-- Future features -->
+            </div>
+        </aside>
+
+        <!-- Main Content area -->
+        <main class="main-content">
+            <!-- Top Section -->
+            <header class="top-section">
+                <div class="header-titles">
+                    <h1>YouTube AI Study Assistant</h1>
+                    <p>Paste a YouTube URL to turn it into an interactive AI tutor.</p>
+                </div>
+                
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-link"></i>
+                        <input type="url" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." required />
+                    </div>
+                    <button id="process-btn" class="btn primary-btn">
+                        <span>Process Video</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div id="processing-status" class="status-message hidden">
+                    <div class="loader"></div>
+                    <span>Extracting transcript and generating embeddings...</span>
+                </div>
+            </header>
+
+            <!-- Workspace Section (Chat + Actions) -->
+            <div class="workspace hidden" id="workspace">
+                <div class="action-bar">
+                    <button id="btn-summary" class="action-btn"><i class="fa-solid fa-align-left"></i> Summarize Video</button>
+                    <button id="btn-concepts" class="action-btn"><i class="fa-solid fa-lightbulb"></i> Key Concepts</button>
+                    <button id="btn-quiz" class="action-btn"><i class="fa-solid fa-clipboard-question"></i> Generate Quiz</button>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-history" id="chat-history">
+                        <!-- Welcome message -->
+                        <div class="message ai-message">
+                            <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div class="content">
+                                <p>Video processed successfully! How can I help you study it? You can ask me questions, or use the action buttons above to get a summary or quiz.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-area">
+                        <div class="chat-input-wrapper">
+                            <textarea id="chat-input" placeholder="Ask a question about the video..." rows="1"></textarea>
+                            <button id="send-btn" class="send-btn" disabled>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- External library for marked (markdown parsing) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
